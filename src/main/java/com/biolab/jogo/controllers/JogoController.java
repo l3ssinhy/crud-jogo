@@ -15,25 +15,30 @@ import java.util.List;
 public class JogoController {
 
     private final JogoService jogoService;
-    private final JogoRepository jogoRepository;
+
 
     public JogoController(JogoService jogoService, JogoRepository jogoRepository) {
         this.jogoService = jogoService;
-        this.jogoRepository = jogoRepository;
     }
 
     @PostMapping
     public ResponseEntity<?> pubJogo(@Valid @RequestBody JogoRequest req){
-        jogoService.pubJogo(req);
         return ResponseEntity.ok("O jogo foi publicado!" + jogoService.pubJogo(req));
     }
 
     @GetMapping
     public ResponseEntity<List<JogoResponse>> mostrar() {
-        return ResponseEntity.ok(JogoService.mostrarJogo());
+        return ResponseEntity.ok(jogoService.mostrarJogo());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<?> mudarJogo(@PathVariable("id") Long id, @Valid @RequestBody
+    JogoRequest req){
+        return ResponseEntity.ok(jogoService.mudarJogo(id, req));
+    }
 
-
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deletarId(@PathVariable("id") Long id){
+        return ResponseEntity.ok(jogoService.deletarId(id));
+    }
 }

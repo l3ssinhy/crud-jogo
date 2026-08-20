@@ -1,14 +1,9 @@
 package com.biolab.jogo.DTOs;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
 import java.time.LocalDate;
 
 public class JogoResponse {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String titulo;
     private String genero;
@@ -17,7 +12,8 @@ public class JogoResponse {
 
     public JogoResponse(){}
 
-    public JogoResponse(Long id, String titulo, String genero, Double preco, LocalDate dtLancamento) {
+    public JogoResponse(Long id, String titulo, String genero, Double preco, LocalDate
+            dtLancamento) {
         this.id = id;
         this.titulo = titulo;
         this.genero = genero;
